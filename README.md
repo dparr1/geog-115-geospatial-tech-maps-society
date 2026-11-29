@@ -73,11 +73,11 @@ Nothing to do. Sign-in and question emails go out from `mail.geog215.org`, the s
   `main`, and the books' "Download PDF" links point there:
   https://github.com/dparr1/geog-115-geospatial-tech-maps-society/releases/download/textbook-pdf/Geospatial-Technologies-Maps-and-Society.pdf
 
-### 5. Optional: Google Analytics
+### 5. Google tag (analytics)
 
-Create a GA4 property for geog115.org, then uncomment `google-analytics` in `_quarto-geog115.yml`
-with its measurement ID, and add the Google Analytics row back in `privacy.qmd`. Don't reuse
-GEOG 215's ID.
+geog115.org loads the Google tag for Google Tag Manager container `GTM-K7TBZ8QL`
+(`assets/google-tag.html`, added by the `geog115` profile). Set up what it tracks in Tag Manager.
+The public daveparr.com copy doesn't include it.
 
 ## Site layout
 
