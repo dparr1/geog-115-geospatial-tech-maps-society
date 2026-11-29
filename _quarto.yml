@@ -1,6 +1,6 @@
 profile:
   # Exactly one of these is active. `site` is used unless `--profile
-  # textbook` is given, so `quarto preview` and `--profile geog491` build the
+  # textbook` is given, so `quarto preview` and `--profile geog115` build the
   # full site.
   group:
     - [site, textbook]
@@ -17,16 +17,19 @@ project:
     - assets/fonts/
 
 book:
-  title: "Principles of GIS"
-  subtitle: "The textbook for GEOG 491"
+  title: "Geospatial Technologies, Maps, and Society"
+  subtitle: "The textbook for GEOG 115"
   author: "David Parr"
   date: last-modified
+  # File name of the PDF textbook (without .pdf), so the commas in the title
+  # don't end up in the URL.
+  output-file: "Geospatial-Technologies-Maps-and-Society"
   # Download button (sidebar) for the PDF textbook, which the GitHub Action
   # builds and publishes (.github/workflows/publish.yml).
   downloads: [pdf]
   # The top menu and chapter list are in _quarto-site.yml (the full
-  # geog491.org site, the default) and _quarto-textbook.yml (textbook only,
-  # for daveparr.com/principles-of-gis/).
+  # geog115.org site, the default) and _quarto-textbook.yml (textbook only,
+  # for daveparr.com/geospatial-tech-maps-society/).
 
 bibliography: references.bib
 
@@ -63,8 +66,8 @@ format:
       - assets/navbar-active.html
       # The "Aa" reading settings menu (font and text size).
       - assets/reader-settings.html
-    # The Supabase sign-in gate is added only for geog491.org, by the
-    # `geog491` profile (_quarto-geog491.yml). daveparr.com stays public.
+    # The Supabase sign-in gate is added only for geog115.org, by the
+    # `geog115` profile (_quarto-geog115.yml). daveparr.com stays public.
 
 
   # The PDF textbook. Render it with the quiz-free textbook profile:

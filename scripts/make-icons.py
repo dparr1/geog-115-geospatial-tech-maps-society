@@ -1,5 +1,5 @@
 """Make the home-screen app icons in pwa/: the dragon surveyor from the book
-cover (images/cover.jpg) with a Mountain Dusk "491" band across the bottom.
+cover (images/cover.jpg) with a UNC Navy "115" band across the bottom.
 
 Run from the repo root, then commit pwa/*.png:
     python3 scripts/make-icons.py path/to/AtkinsonHyperlegibleNext-ExtraBold.ttf
@@ -14,8 +14,8 @@ COVER = Path("images/cover.jpg")
 OUT = Path("pwa")
 # Square around the dragon on its maps, in cover pixels
 # (left, top, right, bottom); the cover is 1792 x 2400.
-CROP = (640, 960, 1500, 1820)
-DUSK = (0x4E, 0x3C, 0x98)      # UNC Mountain Dusk
+CROP = (600, 950, 1480, 1830)
+NAVY = (0x13, 0x29, 0x4B)      # UNC Navy
 GINKGO = (0xFF, 0xD3, 0x40)    # UNC Ginkgo
 WHITE = (255, 255, 255)
 SIZE = 1024
@@ -33,22 +33,24 @@ def icon(font_path, scale=1.0):
     # dragon and band stay inside the safe circle while the art fills the edges.
     left, top, right, bottom = CROP
     grow = (right - left) * (1 / scale - 1) / 2
-    box = (round(left - grow), round(top - grow), round(right + grow), round(bottom + grow))
+    # Grow sideways and downward only, so the "Built for GEOG 115" banner above the
+    # dragon stays out of the icon.
+    box = (round(left - grow), round(top), round(right + grow), round(bottom + grow * 2))
     im = Image.open(COVER).convert("RGB").crop(box).resize((SIZE, SIZE), Image.LANCZOS)
     d = ImageDraw.Draw(im)
     c = SIZE / 2
     if scale == 1.0:
         band_h = 230
         band_top = SIZE - band_h
-        d.rectangle([0, band_top, SIZE, SIZE], fill=DUSK)
+        d.rectangle([0, band_top, SIZE, SIZE], fill=NAVY)
         d.rectangle([0, band_top, SIZE, band_top + 14], fill=GINKGO)
-        centered(d, "491", ImageFont.truetype(font_path, 190), c, band_top + band_h / 2 + 7, WHITE)
+        centered(d, "115", ImageFont.truetype(font_path, 190), c, band_top + band_h / 2 + 7, WHITE)
     else:
         # A pill well inside the safe circle (radius 40% of the icon).
         half_w, band_h, mid = 200, 184, c + 250
         d.rounded_rectangle([c - half_w, mid - band_h / 2, c + half_w, mid + band_h / 2],
-                            radius=band_h / 2, fill=DUSK)
-        centered(d, "491", ImageFont.truetype(font_path, 150), c, mid, WHITE)
+                            radius=band_h / 2, fill=NAVY)
+        centered(d, "115", ImageFont.truetype(font_path, 150), c, mid, WHITE)
     return im
 
 

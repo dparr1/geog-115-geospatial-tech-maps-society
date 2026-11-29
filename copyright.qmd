@@ -6,10 +6,10 @@
 \vspace*{\fill}
 ```
 
-**Principles of GIS**  
+**Geospatial Technologies, Maps, and Society**  
 Copyright © 2026 by David Parr. All rights reserved.
 
-Published by David Parr. Available at https://daveparr.com/principles-of-gis/  
+Published by David Parr. Available at https://daveparr.com/geospatial-tech-maps-society/  
 Edition: 1.0  
 
 License: This work is licensed under a [Creative Commons Attribution-NonCommercial 4.0 International License](https://creativecommons.org/licenses/by-nc/4.0/).

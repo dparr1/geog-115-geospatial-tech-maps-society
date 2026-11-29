@@ -1,61 +1,61 @@
-# Principles of GIS (GEOG 491)
+# Geospatial Technologies, Maps, and Society (GEOG 115)
 
-A working-draft textbook for **GEOG 491, Principles of GIS**, at UNC-Chapel Hill, written by David
-Parr from the course lectures. It is a [Quarto](https://quarto.org) book, set up the same way as the
-[GEOG 215](https://github.com/dparr1/geog-215-spatial-data-science) and
-[GEOG 370](https://github.com/dparr1/geog-370-geographic-information-science) textbooks: the same
-sign-in, progress tracking, quizzes, questions, polls, glossary, references, admin page and
-home-screen app. It was copied from the GEOG 370 repo, which has no R, so this book has no R either.
+The course site and working-draft textbook for **GEOG 115, Geospatial Technologies, Maps, and
+Society**, at UNC-Chapel Hill, written by David Parr. It is a [Quarto](https://quarto.org) book, set
+up the same way as the [GEOG 215](https://github.com/dparr1/geog-215-spatial-data-science),
+[GEOG 370](https://github.com/dparr1/geog-370-geographic-information-science) and GEOG 491 textbooks:
+the same sign-in, progress tracking, quizzes, questions, polls, glossary, references, admin page and
+home-screen app. It was copied from the GEOG 491 repo and has no R.
 
 The book is published in two places from this repo:
 
 | Site | Who can read it | Built by |
 |---|---|---|
-| **https://geog491.org** | Students on the class roster, after signing in with an emailed code. Their progress is recorded for the instructor. | Cloudflare Workers Builds (`wrangler.jsonc`, `scripts/cloudflare-build.sh`) |
-| **https://daveparr.com/principles-of-gis/** | Anyone. No sign-in, and nothing is recorded. | GitHub Action (`.github/workflows/publish.yml`), which commits the rendered book into the `daveparr.com` repo once the `DAVEPARR_DEPLOY_KEY` secret is set |
+| **https://geog115.org** | Students on the class roster, after signing in with an emailed code. Their progress is recorded for the instructor. | Cloudflare Workers Builds (`wrangler.jsonc`, `scripts/cloudflare-build.sh`) |
+| **https://daveparr.com/geospatial-tech-maps-society/** | Anyone. No sign-in, and nothing is recorded. | GitHub Action (`.github/workflows/publish.yml`), which commits the rendered book into the `daveparr.com` repo once the `DAVEPARR_DEPLOY_KEY` secret is set |
 
 Both rebuild automatically on every push to `main`. **Neither is live yet**: see
-[Setting up geog491.org](#setting-up-geog491org) below.
+[Setting up geog115.org](#setting-up-geog115org) below.
 
-## Setting up geog491.org
+## Setting up geog115.org
 
 Everything in the repo is ready; these are the one-time steps outside it.
 
 ### 1. Cloudflare (hosting)
 
-1. **Add the domain.** If geog491.org isn't already on Cloudflare, add it (Websites ▸ Add a domain)
+1. **Add the domain.** If geog115.org isn't already on Cloudflare, add it (Websites ▸ Add a domain)
    and point the registrar's nameservers at Cloudflare.
 2. **Create the Worker from this repo.** Workers & Pages ▸ Create ▸ Import a repository ▸
-   `dparr1/geog-491-principles-of-gis`. Keep the Worker name `geog-491-principles-of-gis` (it must
+   `dparr1/geog-115-geospatial-tech-maps-society`. Keep the Worker name `geog-115-geospatial-tech-maps-society` (it must
    match `name` in `wrangler.jsonc`), production branch `main`, and the deploy command
    `npx wrangler deploy`. Leave the build command empty: `wrangler deploy` runs
    `scripts/cloudflare-build.sh` itself (it installs Quarto, renders the gated book with the
-   `geog491` profile, and copies in the admin page and app files).
+   `geog115` profile, and copies in the admin page and app files).
 3. **Attach the domain.** Worker ▸ Settings ▸ Domains & Routes ▸ Add ▸ Custom domain ▸
-   `geog491.org` (and `www.geog491.org` if you want it).
+   `geog115.org` (and `www.geog115.org` if you want it).
 
-Cloudflare then builds a preview for every branch, and merging into `main` publishes geog491.org.
+Cloudflare then builds a preview for every branch, and merging into `main` publishes geog115.org.
 
 ### 2. Supabase (sign-in and progress)
 
-geog491.org shares the **existing** Supabase project with geog215.org and geog370.org, filed under
-course code `geog491`. No new project is needed. In that project:
+geog115.org shares the **existing** Supabase project with geog215.org and geog370.org, filed under
+course code `geog115`. No new project is needed. In that project:
 
 1. **SQL Editor:** add the course and the address that question emails go to:
    ```sql
    insert into public.courses (course, title, site_url)
-   values ('geog491', 'GEOG 491: Principles of GIS', 'https://geog491.org')
+   values ('geog115', 'GEOG 115: Geospatial Technologies, Maps, and Society', 'https://geog115.org')
    on conflict (course) do nothing;
-   update public.courses set questions_email = 'daveparr@unc.edu' where course = 'geog491';
+   update public.courses set questions_email = 'daveparr@unc.edu' where course = 'geog115';
    ```
-2. **Authentication ▸ URL Configuration ▸ Redirect URLs:** add `https://geog491.org/**`. Without it,
-   the emailed sign-in link won't bring students back to geog491.org (the 6-digit code still works).
+2. **Authentication ▸ URL Configuration ▸ Redirect URLs:** add `https://geog115.org/**`. Without it,
+   the emailed sign-in link won't bring students back to geog115.org (the 6-digit code still works).
 3. **Email templates:** if they still say "GEOG 215," reword them as described for GEOG 370, since
    one template serves every course.
-4. **Students:** at https://geog491.org/admin/ (or either other admin page), pick **GEOG 491** in the
+4. **Students:** at https://geog115.org/admin/ (or either other admin page), pick **GEOG 115** in the
    Course picker, then **Add students**. An instructor with an empty `courses` list already sees
-   GEOG 491; a GEOG 491-only TA is
-   `insert into public.instructors (email, courses) values ('ta@unc.edu', '{geog491}');`
+   GEOG 115; a GEOG 115-only TA is
+   `insert into public.instructors (email, courses) values ('ta@unc.edu', '{geog115}');`
 
 Details, and how to test the sign-in, are in `supabase/README.md`.
 
@@ -71,11 +71,11 @@ Nothing to do. Sign-in and question emails go out from `mail.geog215.org`, the s
   then the Action still renders the book and PDF but skips publishing to daveparr.com.
 - **PDF:** the Action publishes the PDF to this repo's `textbook-pdf` release on every push to
   `main`, and the books' "Download PDF" links point there:
-  https://github.com/dparr1/geog-491-principles-of-gis/releases/download/textbook-pdf/Principles-of-GIS.pdf
+  https://github.com/dparr1/geog-115-geospatial-tech-maps-society/releases/download/textbook-pdf/Geospatial-Technologies-Maps-and-Society.pdf
 
 ### 5. Optional: Google Analytics
 
-Create a GA4 property for geog491.org, then uncomment `google-analytics` in `_quarto-geog491.yml`
+Create a GA4 property for geog115.org, then uncomment `google-analytics` in `_quarto-geog115.yml`
 with its measurement ID, and add the Google Analytics row back in `privacy.qmd`. Don't reuse
 GEOG 215's ID.
 
@@ -84,7 +84,7 @@ GEOG 215's ID.
 Every page has a top menu: **Welcome**, **Syllabus**, **Course resources**, **About**, and
 **Textbook**. In the sidebar these are two parts, *Course* and *Textbook*.
 
-| Page | File | Sign-in on geog491.org |
+| Page | File | Sign-in on geog115.org |
 |---|---|---|
 | Welcome (home page) | `index.qmd` | Public |
 | Syllabus | `syllabus.qmd` | Public |
@@ -94,35 +94,39 @@ Every page has a top menu: **Welcome**, **Syllabus**, **Course resources**, **Ab
 | Student services (linked from the syllabus) | `student-services.qmd` | Public |
 | Textbook: preface, units, chapters, chapter quizzes, glossary, references | `preface.qmd`, `units/`, `chapters/`, `glossary.qmd`, `references.qmd` | Students only |
 
-The Welcome, Syllabus and Course resources pages are **drafts**: meeting times, office hours,
-grading, the schedule and deadlines say "to be announced." Fill them in from the GEOG 491 syllabus
-and Course Resources docs.
+The Syllabus and Course resources pages follow the GEOG 115 syllabus (Summer 2026 revision):
+specifications grading with grade bundles, the ESRN marks, the course components, and the three units
+of modules. Meeting times, the class schedule and the deadline dates still say "to be announced";
+fill them in for each semester.
 
 The public pages are listed in `PUBLIC_PAGES` in `assets/auth-gate.html`; keep that list in step with
 the menu in `_quarto-site.yml`.
 
-daveparr.com/principles-of-gis/ and the PDF textbook get **only the textbook**: the unit pages,
+daveparr.com/geospatial-tech-maps-society/ and the PDF textbook get **only the textbook**: the unit pages,
 chapters, glossary and references, with the Preface as the first page, no top menu, and **no
-quizzes** (those are only on geog491.org). Links to quiz pages on the unit pages and in the Preface
+quizzes** (those are only on geog115.org). Links to quiz pages on the unit pages and in the Preface
 are wrapped in `::: {.content-hidden when-profile="textbook"}`. The `textbook` profile
 (`_quarto-textbook.yml`) lists those chapters, and `_quarto-site.yml` lists the full site; one of the
 two is always active, and `site` is the default. A new chapter goes in both files.
 
 ## What's in the book
 
-| Unit | Chapter | Quiz bank |
-|:--|:--|:--|
-| 1. Foundations (`units/unit-1.qmd`) | 1. Foundations of Geographic Information Science (`chapters/giscience-foundations.qmd`) | `quizzes/giscience-foundations.json` (32 questions) |
+The book follows the course's three units of three modules each. Each unit has a page in `units/`
+that lists its modules; the chapters are being written.
 
-Chapter 1 is a sample: GISystems and GIScience, Tobler's First Law, spatial dependence and
-heterogeneity, fields and objects, scale and resolution (with the coastline paradox and the MAUP),
-and uncertainty. Its figures are made from synthetic data by
-`scripts/figures/giscience_foundations.py`. Candidate topics for the rest of the book are in the
-course's topic brainstorm (Units 1–20).
+| Unit | Modules | Project |
+|:--|:--|:--|
+| 1. Geographic Information (`units/unit-1.qmd`) | Location; Aerial Imagery; Data from Space | ArcGIS Field Maps |
+| 2. Mapping (`units/unit-2.qmd`) | Map Types and Functions; Classification; History of Maps and Propaganda | Make a political ad for a map |
+| 3. Geospatial Technology (`units/unit-3.qmd`) | OpenStreetMap; ArcGIS Online Mapping; ArcGIS Online Analysis | Story Map |
+
+Until a unit has chapters, its page is listed on its own in `_quarto-site.yml` and
+`_quarto-textbook.yml`; once it has one, make it a `part` with its chapters under it. The glossary
+starts with a few general terms, and `references.bib` is empty until chapters cite something.
 
 To add more:
 
-1. **A unit:** copy `_templates/unit.qmd` to `units/unit-<n>.qmd` and add it as a `part` in both
+1. **A unit:** copy `_templates/unit.qmd` to `units/unit-<n>.qmd` and add it in both
    `_quarto-site.yml` and `_quarto-textbook.yml`.
 2. **A chapter:** copy `_templates/chapter.qmd` to `chapters/<chapter>.qmd` and list it under its unit
    in both files. Describe the unit in the Preface's *How this book is organized*, and link the chapter
@@ -154,24 +158,25 @@ Readers get:
 
 - **Rendering.** `_quarto.yml` defines the book. There is no executable code, so Quarto alone renders
   it, locally, in the GitHub Action, and on Cloudflare.
-- **geog491.org profile.** `quarto render --profile geog491` (`_quarto-geog491.yml`) adds the sign-in
+- **geog115.org profile.** `quarto render --profile geog115` (`_quarto-geog115.yml`) adds the sign-in
   gate (`assets/auth-gate.html`), the app files, questions, polls and notifications.
 - **Sign-in and progress.** The same [Supabase](https://supabase.com) project as geog215.org holds
-  the roster and progress; every row is filed under course `geog491`. Students type their email and
-  receive a one-time code or link, sent through Resend from `mail.geog215.org`. Only GEOG 491 roster
+  the roster and progress; every row is filed under course `geog115`. Students type their email and
+  receive a one-time code or link, sent through Resend from `mail.geog215.org`. Only GEOG 115 roster
   and instructor emails can sign in.
-- **Admin page.** https://geog491.org/admin/ (`admin/index.html`) is the same admin page as
-  geog215.org/admin/; pick GEOG 491 in its Course picker. It is copied only into the geog491.org
+- **Admin page.** https://geog115.org/admin/ (`admin/index.html`) is the same admin page as
+  geog215.org/admin/; pick GEOG 115 in its Course picker. It is copied only into the geog115.org
   build, never the public copy.
-- **Home-screen app.** geog491.org can be added to a phone's home screen, where it opens full screen
-  with its own icon (the cover's dragon with a Mountain Dusk "491" band). `pwa/` holds the manifest, icons,
+- **Home-screen app.** geog115.org can be added to a phone's home screen, where it opens full screen
+  with its own icon (the cover's dragon with a UNC Navy "115" band). `pwa/` holds the manifest, icons,
   iPhone/iPad loading screens (made from `images/cover.jpg`), an offline page, and a service worker
   that saves pages a student has opened so they load offline. Supabase requests and `/admin/` are
-  never cached. `assets/pwa-head.html` links them in (geog491 profile only), and the Cloudflare build
+  never cached. `assets/pwa-head.html` links them in (geog115 profile only), and the Cloudflare build
   copies them to the site root. After changing the cover, rerun `python3 scripts/make-splash.py` and
   `python3 scripts/make-icons.py path/to/AtkinsonHyperlegibleNext-ExtraBold.ttf`.
-- **Colors.** UNC Mountain Dusk, with Ginkgo and Carolina Blue accents (`assets/unc-colors.scss`), so the
-  site looks different from GEOG 215 (Bolin Creek) and GEOG 370 (Piedmont Pine).
+- **Colors.** UNC Navy (the cover's title color), with Ginkgo and Carolina Blue accents
+  (`assets/unc-colors.scss`), so the site looks different from GEOG 215 (Bolin Creek), GEOG 370
+  (Piedmont Pine) and GEOG 491 (Mountain Dusk).
 
 ## Repository layout
 
@@ -183,9 +188,9 @@ Readers get:
 | `_templates/` | Templates for a unit, chapter, chapter quiz, unit quiz and quiz bank (never rendered) |
 | `quizzes/` | Chapter quiz question banks (JSON) and how to write them |
 | `assets/quiz/` | The quiz engine (`quiz.js`, `quiz.css`), including the instructor cartoon |
-| `assets/auth-gate.html` | The geog491.org sign-in screen and progress tracking |
+| `assets/auth-gate.html` | The geog115.org sign-in screen and progress tracking |
 | `admin/` | The instructor admin page |
-| `supabase/` | How geog491.org uses the shared Supabase database |
+| `supabase/` | How geog115.org uses the shared Supabase database |
 | `images/` | The cover and figures |
 | `glossary.yml`, `glossary.qmd` | Key terms and definitions, and the Glossary page built from them |
 | `references.bib`, `references.qmd` | Cited works, and the References page built from them |
@@ -194,14 +199,14 @@ Readers get:
 | `_extensions/` | Quarto extension for the PDF (PrettyPDF), with this book's heading styles |
 | `assets/pdf-*.tex`, `filters/pdf-characters.lua` | PDF cover, front pages, and font fallbacks |
 | `scripts/cloudflare-build.sh` | Cloudflare build: installs Quarto and renders the gated book |
-| `scripts/figures/` | Python scripts that draw the chapters' figures |
+| `scripts/figures/` | Shared figure style (`style.py`) for Python scripts that draw the chapters' figures |
 | `pwa/`, `assets/pwa-head.html`, `scripts/make-icons.py`, `scripts/make-splash.py` | The home-screen app: manifest, icons, loading screens, offline page and service worker |
 
 ## Working on the book
 
 ```sh
 quarto preview                      # full site without the sign-in gate, live reload
-quarto render --profile geog491     # geog491.org version, with the sign-in gate
+quarto render --profile geog115     # geog115.org version, with the sign-in gate
 quarto preview --profile textbook   # daveparr.com version: textbook only, no quizzes (the
                                     # Action also copies preface.qmd over index.qmd first)
 quarto render --to PrettyPDF-pdf --profile textbook   # the PDF textbook, no quizzes
@@ -216,9 +221,12 @@ merging publishes both sites.
 
 ## History
 
-**November 28, 2026: the site is set up.** The structure, styling, build and deploy setup, sign-in,
-progress tracking, quizzes, questions, polls, glossary, references, admin page and home-screen app
-are copied from the GEOG 370 textbook (itself built from GEOG 215's), with a Mountain Dusk
-look and app icons made from the new cover. Chapter 1, *Foundations of Geographic Information
-Science*, is added as a sample with its chapter quiz, glossary terms and references. The Welcome,
-Syllabus and Course resources pages are drafts until the GEOG 491 syllabus is set.
+**November 29, 2026: the site becomes GEOG 115.** Everything left over from GEOG 491 is replaced: the
+domain (geog115.org), the Supabase course code (`geog115`), the `geog115` render profile, the book
+title and PDF name, the daveparr.com path, and the admin, app and sign-in branding. The new cover
+(`images/cover.jpg`) gives new app icons and loading screens, and the site is now UNC Navy. The
+syllabus and course resources are filled in from the GEOG 115 syllabus, the textbook is set up with
+its three units, and the GEOG 491 sample chapter, its quiz, figures, glossary terms and references
+are removed. The GitHub Action (`.github/workflows/publish.yml`), missing from the copy, is added back.
+
+**November 28, 2026: the site is copied from GEOG 491.**

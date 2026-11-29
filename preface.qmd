@@ -7,12 +7,12 @@
 This book is an open educational resource textbook designed for my course, GEOG 115, Geospatial Technologies, Maps, and Society, built from the course lectures.
 
 ::: {.content-visible when-format="html"}
-You can also download the whole book as a PDF: [Geospatial Technologies, Maps, and Society(PDF)](Geospatial-Technologies-Maps-and-Society.pdf). The PDF leaves out the interactive parts, such as self-check questions and quizzes, and is updated whenever the online book is.
+You can also download the whole book as a PDF: [Geospatial Technologies, Maps, and Society (PDF)](Geospatial-Technologies-Maps-and-Society.pdf). The PDF leaves out the interactive parts, such as self-check questions and quizzes, and is updated whenever the online book is.
 :::
 
 ## About this book
 
-This is an interactive textbook written for GEOG 115, an introductory course to learn about spatial data and how it impacts our everyday life.
+This is an interactive textbook written for GEOG 115, an introductory course about maps, spatial data, and the technologies behind them, and about how they shape our everyday lives. No experience with maps or GIS is needed.
 
 ## How to use this book {#sec-how-to-use}
 
@@ -29,11 +29,11 @@ Most chapters follow the same pattern, so you know where to look:
 - **Check your understanding** questions near the end let you test yourself. You can answer them as many times as you like, and they are not graded.
 - A **Summary** recaps the chapter's main points, **Exercises** give you practice, and **Further reading and online resources** points you to books, websites, data, and tutorials that go deeper.
 
-### QGIS and ArcGIS Pro
+### Mapping tools
 
-This book uses two GIS programs: **QGIS**, which is free and open source, and **ArcGIS Pro**, made by Esri. It assumes you have used at least one of them in an earlier course. The ideas in each chapter are the same whichever program you use, and the skills you learn in one carry over to the other.
+This book uses tools that run in a web browser or on your phone, so there is nothing to install: **ArcGIS Online** and **ArcGIS Field Maps**, made by Esri, and **OpenStreetMap**, the free map of the world made by volunteers. No experience with any of them is needed.
 
-Names you would type or see in the software, such as file names like `roads.shp`, field names, and expressions, are printed in a monospaced font.
+Names you would type or see in the software, such as layer names, field names, and file names like `trees.csv`, are printed in a monospaced font.
 
 ### Key terms and the glossary
 
@@ -74,9 +74,13 @@ If something in a chapter doesn't make sense, highlight the text and choose **As
   its chapter numbers.
 -->
 
-The chapters are grouped into units. Each unit opens with a page that summarizes its chapters. Three threads run through every unit: **representation** (how the continuous, messy world becomes discrete data, and what is lost along the way), **analysis and inference** (spatial methods as models with assumptions, not as buttons), and **reproducibility** (moving from point-and-click toward scripted, documented, repeatable workflows).
+The chapters are grouped into three units that follow the course's modules. Each unit opens with a page that summarizes its chapters. Two threads run through every unit: maps and geospatial technologies as **everyday tools**, and maps as **ways of shaping knowledge** that can produce, reinforce, and contest power.
 
-**[Unit 1: Foundations](units/unit-1.qmd)** (Chapter 1) sets up the ideas the rest of the book is built on: GIS as a science as well as a tool, what makes spatial data special, fields and objects, scale and resolution, and uncertainty.
+**[Unit 1: Geographic Information](units/unit-1.qmd)** looks at how we describe where things are and capture information about places: location and GPS, aerial imagery, and data from space.
+
+**[Unit 2: Mapping](units/unit-2.qmd)** looks at how maps are made and what they say: map types and their functions, classification, and the history of maps and propaganda.
+
+**[Unit 3: Geospatial Technology](units/unit-3.qmd)** looks at the technologies that let anyone make a map: OpenStreetMap, and mapping and analysis in ArcGIS Online.
 
 ::: {.content-hidden when-profile="textbook"}
 Each chapter is followed by a chapter quiz you can take as many times as you like.
@@ -86,7 +90,7 @@ Each chapter is followed by a chapter quiz you can take as many times as you lik
 
 ## Fonts and reading settings {#sec-fonts}
 
-The online version of this book sets its text in **Atkinson Hyperlegible Next**, and names you would type into the software in **Atkinson Hyperlegible Mono**. Both were designed by the [Braille Institute of America](https://www.brailleinstitute.org/freefont/) for readers with low vision, and both are free to use. Many common letters and numbers look alike in ordinary fonts: a capital I, a lowercase l, and the number 1, or a capital O and a zero. Atkinson Hyperlegible gives each of these characters its own distinct shape, so they are hard to mistake for one another. That matters in a book full of coordinates, file names, and field names, where one misread character puts a point in the wrong place or points the software at a file that doesn't exist. The zero in the monospaced font has a slash through it, so you can always tell `0` from `O`.
+The online version of this book sets its text in **Atkinson Hyperlegible Next**, and names you would type into the software in **Atkinson Hyperlegible Mono**. Both were designed by the [Braille Institute of America](https://www.brailleinstitute.org/freefont/) for readers with low vision, and both are free to use. Many common letters and numbers look alike in ordinary fonts: a capital I, a lowercase l, and the number 1, or a capital O and a zero. Atkinson Hyperlegible gives each of these characters its own distinct shape, so they are hard to mistake for one another. That matters in a book full of coordinates, file names, and field names, where one misread character puts a point in the wrong place. The zero in the monospaced font has a slash through it, so you can always tell `0` from `O`.
 
 ::: {.content-visible when-format="html"}
 A font that is easy for one reader can be hard for another, so you can change it. Press the **Aa** button beside the search box at the top of any page to choose a font and a text size. The fonts are:
@@ -101,7 +105,7 @@ Text size goes from one step smaller than normal to three steps larger. Your cho
 :::
 
 ::: {.content-visible when-format="pdf"}
-This PDF is set in **Ubuntu**, a clear sans-serif font designed by Dalton Maag and free to use. A font that is easy for one reader can be hard for another. The online version of this book, at <https://daveparr.com/principles-of-gis/>, lets you change the font and text size with the **Aa** button beside the search box. The choices include Lexend, designed to reduce visual stress, and OpenDyslexic, which some readers with dyslexia find easier to read.
+This PDF is set in **Ubuntu**, a clear sans-serif font designed by Dalton Maag and free to use. A font that is easy for one reader can be hard for another. The online version of this book, at <https://daveparr.com/geospatial-tech-maps-society/>, lets you change the font and text size with the **Aa** button beside the search box. The choices include Lexend, designed to reduce visual stress, and OpenDyslexic, which some readers with dyslexia find easier to read.
 :::
 
 ## Acknowledgments

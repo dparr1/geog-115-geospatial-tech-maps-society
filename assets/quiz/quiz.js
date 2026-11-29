@@ -1,5 +1,5 @@
 /*
-  GEOG 491 chapter quizzes: one question at a time, then the ones you missed
+  GEOG 115 chapter quizzes: one question at a time, then the ones you missed
   again until every one is right.
 
   A quiz page holds  <div class="sds-quiz" data-bank="../quizzes/<chapter>.json">
@@ -9,7 +9,7 @@
   A unit quiz bank (quizzes/unit-N.json) lists chapter banks instead of
   questions and draws evenly from all of them (see getUnitBank and pickAcross).
 
-  Results are saved through window.sdsProgress, which the geog491.org sign-in
+  Results are saved through window.sdsProgress, which the geog115.org sign-in
   gate (assets/auth-gate.html) provides. On daveparr.com there is no gate, so
   the quiz works the same but nothing is saved.
 
@@ -699,7 +699,7 @@
     canvas.width = w * dpr; canvas.height = h * dpr;
     canvas.style.width = w + "px"; canvas.style.height = h + "px";
     ctx.scale(dpr, dpr);
-    const colors = ["#4B9CD3", "#4E3C98", "#FFD340", "#E95550", "#9F237E", "#13294B"];
+    const colors = ["#4B9CD3", "#13294B", "#FFD340", "#E95550", "#9F237E", "#13294B"];
     const bits = Array.from({ length: 140 }, () => ({
       x: w / 2 + (Math.random() - 0.5) * 80, y: h * 0.32,
       vx: (Math.random() - 0.5) * 11, vy: -Math.random() * 11 - 4,

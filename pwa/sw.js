@@ -1,10 +1,10 @@
 /*
-  geog491.org service worker: makes the site installable and lets pages a
+  geog115.org service worker: makes the site installable and lets pages a
   student has already opened load offline. Copied to the site root by
-  scripts/cloudflare-build.sh (geog491.org only, never daveparr.com).
+  scripts/cloudflare-build.sh (geog115.org only, never daveparr.com).
 
   Rules:
-  - Only GET requests are touched, and only from geog491.org itself, the
+  - Only GET requests are touched, and only from geog115.org itself, the
     pinned supabase-js script, and Google Fonts.
   - Supabase (sign-in, quiz answers, polls, questions, progress) is never
     intercepted or cached: those requests go straight to the network.
@@ -17,7 +17,7 @@
     bottom. Students turn them on with "Notifications" (assets/notifications.html).
 */
 const VERSION = "v1";
-const CACHE = "geog491-" + VERSION;
+const CACHE = "geog115-" + VERSION;
 const OFFLINE_URL = "/offline.html";
 const PRECACHE = [OFFLINE_URL, "/icon-192.png"];
 
@@ -38,7 +38,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((k) => k.startsWith("geog491-") && k !== CACHE).map((k) => caches.delete(k))
+        keys.filter((k) => k.startsWith("geog115-") && k !== CACHE).map((k) => caches.delete(k))
       ))
       .then(() => self.clients.claim())
   );
@@ -93,7 +93,7 @@ self.addEventListener("push", (event) => {
   try { data = event.data ? event.data.json() : {}; } catch (_) {
     data = { body: event.data ? event.data.text() : "" };
   }
-  const title = data.title || "GEOG 491";
+  const title = data.title || "GEOG 115";
   event.waitUntil(self.registration.showNotification(title, {
     body: data.body || "",
     icon: "/icon-192.png",

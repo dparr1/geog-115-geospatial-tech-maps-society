@@ -1,0 +1,92 @@
+# Builds the public, textbook-only copy of the book and the PDF on every push
+# to main:
+#   - the PDF goes to this repo's `textbook-pdf` release, where the books'
+#     "Download PDF" links point (it's too big for Cloudflare);
+#   - the HTML is committed into the daveparr.com repo at
+#     geospatial-tech-maps-society/, once the DAVEPARR_DEPLOY_KEY secret (a
+#     deploy key with write access to dparr1/daveparr.com) is set. Until then
+#     this step is skipped.
+# geog115.org itself is built by Cloudflare (wrangler.jsonc,
+# scripts/cloudflare-build.sh), not here.
+name: Publish textbook
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: true
+
+env:
+  QUARTO_VERSION: "1.11.9"   # keep in step with scripts/cloudflare-build.sh
+  PDF_NAME: Geospatial-Technologies-Maps-and-Society.pdf
+  SITE_DIR: geospatial-tech-maps-society
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: ${{ env.QUARTO_VERSION }}
+          tinytex: true
+
+      - name: Render the PDF textbook
+        run: |
+          quarto render --to PrettyPDF-pdf --profile textbook
+          mkdir -p "$RUNNER_TEMP/pdf"
+          cp "_book/${PDF_NAME}" "$RUNNER_TEMP/pdf/"
+
+      - name: Publish the PDF to the textbook-pdf release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view textbook-pdf >/dev/null 2>&1 || \
+            gh release create textbook-pdf --title "Textbook PDF" \
+              --notes "The latest PDF of the textbook, rebuilt on every push to main."
+          gh release upload textbook-pdf "$RUNNER_TEMP/pdf/${PDF_NAME}" --clobber
+
+      - name: Render the public HTML copy (textbook only, no quizzes)
+        run: |
+          # The public copy opens with the Preface, so the sidebar says
+          # "Preface" instead of "Welcome".
+          cp preface.qmd index.qmd
+          quarto render --to html --profile textbook
+          git checkout -- index.qmd
+          # Point the "Download PDF" links at the release asset.
+          PDF_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/textbook-pdf/${PDF_NAME}"
+          find _book -name '*.html' -print0 | xargs -0 sed -E -i \
+            "s#href=\"(\.\.?/)*${PDF_NAME//./\\.}\"#href=\"${PDF_URL}\"#g"
+
+      - name: Commit the HTML into daveparr.com
+        env:
+          DEPLOY_KEY: ${{ secrets.DAVEPARR_DEPLOY_KEY }}
+        run: |
+          if [ -z "$DEPLOY_KEY" ]; then
+            echo "DAVEPARR_DEPLOY_KEY is not set; skipping the daveparr.com copy."
+            exit 0
+          fi
+          mkdir -p ~/.ssh
+          echo "$DEPLOY_KEY" > ~/.ssh/daveparr_deploy
+          chmod 600 ~/.ssh/daveparr_deploy
+          export GIT_SSH_COMMAND="ssh -i ~/.ssh/daveparr_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
+          git clone --depth 1 git@github.com:dparr1/daveparr.com.git "$RUNNER_TEMP/site"
+          rm -rf "$RUNNER_TEMP/site/${SITE_DIR}"
+          cp -R _book "$RUNNER_TEMP/site/${SITE_DIR}"
+          cd "$RUNNER_TEMP/site"
+          git add -A "${SITE_DIR}"
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898099+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Update GEOG 115 book from ${GITHUB_REPOSITORY}@${GITHUB_SHA::7}"
+          git push origin HEAD

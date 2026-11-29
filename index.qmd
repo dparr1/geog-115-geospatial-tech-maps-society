@@ -13,9 +13,9 @@ file before rendering, so the sidebar there says "Preface".)
 **GEOG 115: Geospatial Technologies, Maps, and Society**\
 University of North Carolina at Chapel Hill · Dr. David Parr
 
-![](images/cover-web.jpg){.welcome-cover fig-alt="Cover of the textbook Geospatial Technologies, Maps, and Society, built for GEOG 115, by David Parr. A thoughtful green dragon with a tool belt sits on a table covered in topographic maps, beside a laptop showing a GIS, with globes, wall maps, satellites, and a 3D terrain model around it."}
+![](images/cover-web.jpg){.welcome-cover fig-alt="Cover of the textbook Geospatial Technologies, Maps and Society, built for GEOG 115, by David Parr. A cheerful green dragon with a tool belt walks along a forest trail holding a GPS unit, with a satellite overhead, survey flags, a backpack, and map and GIS graphics floating among the trees."}
 
-Hello and welcome to **Geospatial Technologies, Maps and Society**! This is an introductory course in all things geospatial, whether working with maps, satellite imagery, GPS, and all the ways that spatial data and tech influences our everyday life.
+Hello and welcome to **Geospatial Technologies, Maps, and Society**! This is an introductory course in all things geospatial: maps, satellite imagery, GPS, and all the ways that spatial data and technology influence our everyday lives.
 
 I'm here to support you every step of the way. Please reach out with any questions about the class, or just to chat about the fascinating world of geographic information. My office hours are open, and I encourage every student to stop by at least once during the semester.
 
@@ -24,9 +24,9 @@ I'm here to support you every step of the way. Please reach out with any questio
 ## On this site
 
 | | |
-|:--|:--|
+|:----------|:----------------------------------------|
 | [**Syllabus**](syllabus.qmd) | How the course works: learning objectives, grading, and course policies. |
-| [**Textbook**](preface.qmd) | The course textbook, with self-check questions and a quiz for each chapter. Students sign in with the email on the class list. Also available as a [PDF](Principles-of-GIS.pdf). |
+| [**Textbook**](preface.qmd) | The course textbook, with self-check questions and a quiz for each chapter as they are written. Students sign in with the email on the class list. Also available as a [PDF](Geospatial-Technologies-Maps-and-Society.pdf). |
 | [**Course resources**](materials.qmd) | Course staff and office hours, units and modules, the class schedule, and assignment deadlines. Students sign in with the email on the class list. |
 | [**About**](about.qmd) | About the instructor and author. |
 
@@ -44,12 +44,14 @@ Sign in inside the app by typing the 6-digit code from the sign-in email (the li
 
 ## Course at a glance
 
-<!-- Fill in from the GEOG 115 syllabus once it is set. -->
+<!-- Fill in the meeting times once the semester is set. -->
 
 - **Meets:** to be announced
 - **Credit hours:** 3
 - **Prerequisite:** None
-- **Software:** Available online
-- **Assignments and grades:** on Canvas
+- **Units:** Geographic Information, Mapping, and Geospatial Technology
+- **Software:** ArcGIS Online, ArcGIS Field Maps, and OpenStreetMap, all in a web browser or on your phone
+- **Grading:** specifications grading: you choose your grade bundle (see the [Syllabus](syllabus.qmd))
+- **Assignments and grades:** on Canvas; questions and announcements on Teams
 
 :::

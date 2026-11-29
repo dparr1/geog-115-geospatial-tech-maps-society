@@ -1,8 +1,8 @@
 <!doctype html>
 <!--
-  GEOG 491 instructor admin page: https://geog491.org/admin/
+  GEOG 115 instructor admin page: https://geog115.org/admin/
 
-  Only the geog491.org build includes this page (scripts/cloudflare-build.sh
+  Only the geog115.org build includes this page (scripts/cloudflare-build.sh
   copies admin/ into _book/admin/ after Quarto renders the book). It is not
   part of the Quarto book and is never published to daveparr.com.
 
@@ -21,13 +21,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>GEOG 491 Admin</title>
+<title>GEOG 115 Admin</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&display=swap">
 <style>
   :root {
     --bg: #f4f6f8; --surface: #ffffff; --surface-2: #f8fafb;
     --text: #1f2933; --muted: #52606d; --border: #d9dee3;
-    --accent: #4E3C98; --accent-text: #ffffff;
+    --accent: #13294B; --accent-text: #ffffff;
     --ok: #1e7b4f; --ok-bg: #e6f4ec;
     --warn: #8a5a00; --warn-bg: #fdf3dc;
     --danger: #b42318; --danger-bg: #fdecea;
@@ -226,7 +226,7 @@
 <!-- Sign-in -->
 <section id="login" class="center" hidden>
   <div class="card">
-    <h1>GEOG 491 admin</h1>
+    <h1>GEOG 115 admin</h1>
     <form id="login-form">
       <p>Instructor sign-in. We'll email you a sign-in code.</p>
       <label for="login-email">Email</label>
@@ -262,7 +262,7 @@
 <section id="dashboard" hidden>
   <header>
     <div>
-      <h1 id="dash-title">GEOG 491 admin</h1>
+      <h1 id="dash-title">GEOG 115 admin</h1>
       <div class="who" id="who"></div>
     </div>
     <div class="scope">
@@ -1775,7 +1775,7 @@
   // Each unit quiz (unit-1 ... unit-5) comes right after its unit's last chapter.
   // Quiz bank ids (quizzes/*.json) in book order, so the admin page lists
   // chapter quizzes in the order of the book. Add each new bank's id here.
-  const BOOK_ORDER = ["giscience-foundations"];
+  const BOOK_ORDER = [];
   const isUnitQuiz = (c) => /^unit-\d+$/.test(c);
   function chapters() {
     const titles = {};

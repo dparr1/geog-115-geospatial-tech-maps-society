@@ -4,13 +4,13 @@
 University of North Carolina at Chapel Hill
 
 <!--
-  Draft. Meeting times, grading, and the schedule are placeholders until the
-  GEOG 115 syllabus is set; the course policies below are the same as in the
-  GEOG 215 and GEOG 370 syllabi.
+  Course content follows the GEOG 115 syllabus (Summer 2026 revision, 6/14/2026):
+  grading bundles, assessment components, and units and modules. Meeting
+  times and the schedule are placeholders until the next semester is set.
 -->
 
 ::: {.callout-note appearance="simple"}
-This syllabus is a draft. Meeting times, grading, and the schedule will be posted before the semester starts. Changes are announced in class and on Canvas.
+Meeting times and the class schedule will be posted before the semester starts. Changes are announced on Canvas and Teams.
 :::
 
 ## Instructor
@@ -18,7 +18,7 @@ This syllabus is a draft. Meeting times, grading, and the schedule will be poste
 **Dr. David Parr** (please call me Dr. Parr or Professor Parr)\
 **Office:** 317B Carolina Hall\
 **Email:** [daveparr\@unc.edu](mailto:daveparr@unc.edu){.email}\
-**Office hours:** see [Course resources](materials.qmd)
+**Office hours:** on Zoom, announced on Teams (see [Course resources](materials.qmd))
 
 Free peer tutoring is available from the [UNC Learning Center](https://learningcenter.unc.edu/appointment-peer-tutoring/).
 
@@ -30,60 +30,152 @@ Free peer tutoring is available from the [UNC Learning Center](https://learningc
 - **Target audience:** first-year and sophomore students
 - **Instructional format:** In person
 - **Grading status:** Letter grade
+- **Assignments, quizzes, and grades:** Canvas
+- **Discussion board and announcements:** Microsoft Teams
+
+## Catalog description
+
+Introduces the science and art of map making and will lay the conceptual foundation necessary to understand how and why maps are made and used.
 
 ## Course description
 
-This course introduces students to maps and geospaital technologies as both everyday technical tools and powerful ways of shaping knowledge. The course examines how geographic information has been collected, represented, and used throughout history to shape what people see, understand, and value about the world. Students will develop an understanding of fundamentals of spatial data, explore methods of data collection such as GPS and remote sensing, apply principles of cartographic design and map interpretation, and analyze how mapping has been used to produce, reinforce, and contest power throughout history.
+This course introduces students to maps and geospatial technologies as both everyday technical tools and powerful ways of shaping knowledge. The course examines how geographic information has been collected, represented, and used throughout history to shape what people see, understand, and value about the world. Students will develop an understanding of fundamentals of spatial data, explore methods of data collection such as GPS and remote sensing, apply principles of cartographic design and map interpretation, and analyze how mapping has been used to produce, reinforce, and contest power throughout history.
 
-## Course themes
+## Units and modules
 
-Three threads run through every unit:
+The course has three units of three modules each. Each unit ends with a project.
 
-1.  **Representation:** how the continuous, messy world becomes discrete data, and what is lost along the way.
-2.  **Analysis and inference:** spatial methods as models with assumptions, not as buttons.
-3.  **Reproducibility:** moving from point-and-click toward scripted, documented, repeatable workflows.
+| Unit | Modules | Project |
+|:--|:--|:--|
+| **1. Geographic Information** | 1. Location<br>2. Aerial Imagery<br>3. Data from Space | Project 1: ArcGIS Field Maps |
+| **2. Mapping** | 4. Map Types and Functions<br>5. Classification<br>6. History of Maps and Propaganda | Project 2: Make a political ad for a map |
+| **3. Geospatial Technology** | 7. OpenStreetMap<br>8. ArcGIS Online Mapping<br>9. ArcGIS Online Analysis | Project 3: Story Map |
 
-## Topics
+## Required text
 
-<!-- Tentative. Replace with the units chosen for the semester. -->
-
-The course draws its units from these topics. The final list and order will be set in the schedule.
-
-- Foundations: geographic information science
-- Coordinate systems, projections, and geodesy
-- Data models and data structures
-- Spatial databases and data management
-- Data acquisition and creation
-- Vector analysis
-- Raster analysis and map algebra
-- Terrain and surface analysis
-- Spatial interpolation and geostatistics
-- Spatial statistics and pattern analysis
-- Network analysis
-- Automation, scripting, and reproducible GIS
-- Ethics, privacy, and critical GIS
-
-## Learning objectives
-
-By the end of the course, students will be able to:
-
-1.  Explain how geographic phenomena are represented as fields and objects, and how scale, resolution, and uncertainty shape what a data set can and cannot tell us.
-2.  Choose and defend a datum, coordinate system, and projection for a given analysis, and diagnose data that are in the wrong one.
-3.  Compare vector, raster, and other data models and formats, and design a spatial database for a real problem.
-4.  Evaluate the quality, lineage, and fitness for use of spatial data, and document data with metadata.
-5.  Carry out vector, raster, surface, and statistical analyses, and state the assumptions each one makes.
-6.  Build reproducible, scripted GIS workflows.
-7.  Reflect on the ethical and social consequences of spatial data and analysis.
+[*Geospatial Technologies, Maps, and Society*](preface.qmd), the free textbook on this site. Other readings are posted on Canvas as PDFs or links.
 
 ## Computers and software
 
-The course uses **ArcGIS Pro** and **QGIS**. ArcGIS Pro runs on Windows and is installed in the department's computer labs; UNC students can install it on their own Windows computers with the university's license. QGIS is free and open source, and runs on Windows, Mac, and Linux.
+- **[Canvas](https://uncch.instructure.com/)** is the main site for assignments, quizzes, exams, and projects, and has links to Teams and office hours.
+- **Microsoft Teams** is for office hours, group chats, questions about assignments, working with groups, and most announcements. Check the class Teams site often!
+- **[Zoom](https://unc.zoom.us/)** is for virtual office hours.
+- **ArcGIS Online**, **ArcGIS Field Maps**, and **OpenStreetMap** are the mapping tools used in the modules and projects. They run in a web browser or on a phone, so there is nothing to install on your computer.
 
-## Grading
+You'll need a laptop or desktop computer (Mac, Windows, or Linux) and a mobile device (Android or iPhone).
 
-<!-- Fill in from the GEOG 115 syllabus. -->
+## Learning objectives
 
-Grading, assignments, and projects will be described here before the semester starts.
+Learning objectives describe the skills, knowledge, and abilities you will gain from this class. They are grouped by the final grade that shows you have mastered them.
+
+All students who pass the course (with a minimum grade of D) will be able to:
+
+- Describe key concepts in geospatial science.
+- Apply specific vocabulary and concepts to explain facets of putting geospatial science into practice.
+
+Students who reach a higher level of mastery (a minimum grade of C) will also be able to:
+
+- Communicate their ideas with fluency and clarity.
+- Use geospatial data, analysis, and visualization in practice through software.
+
+Students who reach a higher level of mastery (a minimum grade of B) will also be able to:
+
+- Design, develop, and create hands-on individualized projects using geospatial science and technology.
+
+Students who reach the highest level of mastery (a grade of A) will also be able to:
+
+- Evaluate geospatial visualizations for technical and social viability, and for how well they suit their task.
+- Create an online mapping and spatial data project, from the initial concept through a finished product.
+
+## Grading: how this class works
+
+### Specifications grading
+
+This course uses an approach called **specifications grading**. Instead of earning points, each piece of work is assessed with the ESRN rubric (below) on whether it shows the stated learning goals. Assignments are bundled into tiers that reflect the learning objectives above, and your final grade depends on which bundle you complete. The final grade isn't the goal of the course: it shows which learning objectives you demonstrated.
+
+This approach is new to most students, so I'll take as much time as you need to understand the expectations and succeed at the level you choose. My goal is to help every student reach *Satisfactory* or higher on everything they take on, and to be clear about expectations for every assignment.
+
+### Grade bundles
+
+You choose how much you want to learn and how hard you want to work to show it. Passing with a D may be the right choice for your goals, and that's worthy of respect, especially if it frees your time for other things. If you aim for an A, you're taking on more work and challenge, so make sure you're in a personal and academic situation to do it.
+
+To earn a letter grade, you must meet **every** requirement in its row.
+
+::: {.grade-bundles}
+| Grade | Requirements |
+|:--|:----------------------------------|
+| **A** | 8 **Assignments** *Satisfactory* or *Excellent*; 3 **Projects** *Satisfactory* or *Excellent*; 9 **Quizzes** *Satisfactory*; record one **presentation** of a project for the class; turn in a **reflection** essay on what you've learned |
+| **B** | 7 **Assignments** *Satisfactory* or *Excellent*; 2 **Projects** *Satisfactory* or *Excellent*; 8 **Quizzes** *Satisfactory* or 80% on the **Final Exam**; turn in a **reflection** essay |
+| **C** | 6 **Assignments** *Satisfactory* or *Excellent*; 7 **Quizzes** *Satisfactory* or 80% on the **Final Exam**; turn in a **reflection** essay |
+| **D** | 6 **Quizzes** *Satisfactory* or 80% on the **Final Exam**; turn in a **reflection** essay |
+| **F** | None of the requirements above are met. |
+:::
+
+If you *almost* meet the next bundle, say everything for a B but one assignment, you've earned the lower grade (a C). In some cases I may consider a +/- grade, but don't count on it.
+
+### Assessment marks (ESRN)
+
+Your only letter grade is the final one. It reflects the bundle you completed, not your intelligence, your abilities, or your value as a person. Most work is assessed with this rubric, and each assignment lists what *Satisfactory* means for it:
+
+| Mark | What it means | Shown in Canvas as |
+|:--|:--|:-:|
+| *Excellent* | Exceeds expectations: technically perfect, or shows significant learning beyond the specifications (advanced techniques, deep background research, or highly creative work). Not every assessment can earn it. | 3 |
+| *Satisfactory* | Meets the assignment's learning goals and specifications. Roughly an 80 to 90% in traditional grading. | 2 |
+| *Revision Needed* | Doesn't meet the specifications yet. Not a failure: use the feedback to revise. | 1 |
+| *Not Assessable* | Missing, or can't be assessed. | 0 |
+
+Canvas can't display ESRN marks, so it shows them as the numbers above. They aren't points: ignore any averages Canvas shows, and use the class checklist to track your progress toward a bundle.
+
+Perfect is the enemy of the good. You don't need to be perfect on every assignment; you need *Satisfactory* on most of your work.
+
+### Course components
+
+| Component | Total |
+|:--|:-:|
+| Assignments | 9 |
+| Projects | 3 |
+| Quizzes | 9 |
+| Final exam | 1 |
+| Presentation | 1 |
+| Reflection | 1 |
+
+You don't need to complete every component to pass the class. See [Grade bundles](#grade-bundles).
+
+**Assignments** put learning into practice. Each one is posted on Canvas with detailed instructions, often with a walk-through video, and is submitted on Canvas by its due date. Most students need 2 to 4 hours per assignment, so plan on 4 or 5 hours a week. Work that doesn't meet the specifications gets corrective feedback and **one** chance to resubmit. Work turned in late can't be resubmitted.
+
+**Projects** build on the skills in the assignments, one at the end of each unit. For an A, record a video presenting at least one of your projects and share it with the class on Teams.
+
+**Quizzes** cover the reading and lecture material, one per module. They are untimed, and you may retake a quiz once a day. To pass a quiz, you need 100%.
+
+The **final exam** is cumulative and timed. You don't need to take it if you've passed the quizzes your grade needs, and for an A you may *not* take it. (I really don't want students to have to take the final exam.)
+
+### Feedback and revising work
+
+Grades and feedback often get confused. Timely feedback that helps you improve is far more useful than a grade, and this system separates the two. I aim to return feedback quickly and focus on the ideas that will most improve your work. Learning is a process: if something is marked *Revision Needed*, you can resubmit it to make it better. If you have questions about feedback, email me or come to office hours.
+
+## Deadlines
+
+Each group of assignments has three dates, all on Canvas:
+
+- **Due date (a Tuesday):** work submitted by this date can be resubmitted if it needs revision.
+- **Late due date (the next Friday):** work submitted by this date is assessed but can't be resubmitted. Work isn't accepted after this date.
+- **Resubmit deadline (a Tuesday):** the last day to turn in revised work.
+
+The dates for this semester are on the [Course resources](materials.qmd) page.
+
+## Frequently asked questions
+
+### I'm not really a computer person...
+
+That's not really a question, but I hear it a lot from students who are nervous about the class. You're probably not giving yourself enough credit: nearly every student can do the work in this class if they stick with it. Ask questions, get help when you need it, and keep trying. You can do it!
+
+### Is it okay to visit office hours?
+
+Yes! For any reason. Stop by to ask about the class, jobs, or life, or just to chat and nerd out about maps.
+
+### Can I really pick my grade and the work I want to do?
+
+Yes! As long as your work is *Satisfactory* or *Excellent* by the assignment's specifications, you're in good shape. If you want an A, you'll learn and do more. There's no reason anyone should fail this class.
 
 ## Course policies
 
