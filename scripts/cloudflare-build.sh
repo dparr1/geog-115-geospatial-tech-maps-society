@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Build step for the geog491.org Worker (Cloudflare Workers Builds).
+# Build step for the geog115.org Worker (Cloudflare Workers Builds).
 # Run by `npx wrangler deploy` through build.command in wrangler.jsonc.
 #
 # Cloudflare's build image has no Quarto, so install a pinned version, then
-# render the gated book (geog491 profile adds the Supabase sign-in gate) into
+# render the gated book (geog115 profile adds the Supabase sign-in gate) into
 # _book/, which wrangler uploads. The book has no R or other executable code.
 set -euo pipefail
 
@@ -21,16 +21,16 @@ if ! command -v quarto >/dev/null 2>&1; then
 fi
 
 quarto --version
-quarto render --to html --profile geog491
+quarto render --to html --profile geog115
 
-# Instructor admin page (geog491.org/admin/). Copied in only here, so it is
+# Instructor admin page (geog115.org/admin/). Copied in only here, so it is
 # never part of the public daveparr.com copy rendered by the GitHub Action.
 rm -rf _book/admin
 cp -R admin _book/admin
 
 # Home-screen app files (manifest, icons, splash screens, offline page,
 # service worker) go in the site root, where assets/pwa-head.html links to
-# them. geog491.org only.
+# them. geog115.org only.
 cp pwa/site.webmanifest pwa/sw.js pwa/offline.html pwa/*.png _book/
 rm -rf _book/splash
 cp -R pwa/splash _book/splash
@@ -38,11 +38,11 @@ cp -R pwa/splash _book/splash
 # The PDF textbook is built by the GitHub Action and published as a GitHub
 # release asset (it's over Cloudflare's 25 MiB per-file limit). Point the
 # "Download PDF" links straight at it, and redirect the old
-# /Principles-of-GIS.pdf path there too, so students always get
+# /Geospatial-Technologies-Maps-and-Society.pdf path there too, so students always get
 # the latest PDF. (_redirects is read by Cloudflare, not served.)
-PDF_URL="https://github.com/dparr1/geog-491-principles-of-gis/releases/download/textbook-pdf/Principles-of-GIS.pdf"
+PDF_URL="https://github.com/dparr1/geog-115-geospatial-tech-maps-society/releases/download/textbook-pdf/Geospatial-Technologies-Maps-and-Society.pdf"
 find _book -name '*.html' -print0 | xargs -0 sed -E -i \
-  "s#href=\"(\.\.?/)*Principles-of-GIS\.pdf\"#href=\"${PDF_URL}\"#g"
+  "s#href=\"(\.\.?/)*Geospatial-Technologies-Maps-and-Society.pdf\"#href=\"${PDF_URL}\"#g"
 cat > _book/_redirects <<REDIRECTS
-/Principles-of-GIS.pdf ${PDF_URL} 302
+/Geospatial-Technologies-Maps-and-Society.pdf ${PDF_URL} 302
 REDIRECTS

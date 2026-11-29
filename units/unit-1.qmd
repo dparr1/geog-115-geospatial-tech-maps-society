@@ -1,13 +1,18 @@
----
-title: "Unit 1: Foundations"
----
+# Unit 1: Geographic Information {.unnumbered}
 
-This unit sets up the ideas the rest of the book is built on. It separates GIS as a set of tools from GIScience, the science behind them, and looks at what makes geographic data different from any other kind: near things are alike, and the world is not the same everywhere. It compares two ways of seeing the world, as continuous fields or as discrete objects, and looks closely at scale, resolution, and uncertainty, which affect every analysis you will run.
+<!--
+  Unit pages list their chapters as they are written (see
+  _templates/unit.qmd). Until then, each lists the unit's modules from the
+  syllabus.
+-->
 
-## Chapter 1: [Foundations of Geographic Information Science](../chapters/giscience-foundations.qmd)
+How do we know where anything is, and how do we capture information about places? This unit starts with location itself, from place names and addresses to coordinates and GPS, then looks at how we see the Earth from above, first in aerial photographs and then from satellites. In the unit project you'll go outside and collect your own geographic data with ArcGIS Field Maps.
 
-Why do two careful analysts, with the same software, get different answers? This chapter introduces GIScience and the two properties that make spatial data special, spatial dependence (Tobler's First Law) and spatial heterogeneity. It compares the field and object views of the world and how they relate to raster and vector data. It untangles the two meanings of scale, shows how resolution changes measurements such as the length of a coastline, introduces the modifiable areal unit problem, and treats uncertainty as a property of all geographic data that must be measured and reported.
+## Modules
 
-::: {.content-hidden when-profile="textbook"}
-[Chapter 1 quiz](../chapters/giscience-foundations-quiz.qmd)
-:::
+- **Module 1: Location.** How places are named, described, and pinned down with coordinates and GPS.
+- **Module 2: Aerial Imagery.** How photographs taken from above are turned into maps, and how to read them.
+- **Module 3: Data from Space.** How satellites sense the Earth, and what that data can and can't tell us.
+- **Project 1: ArcGIS Field Maps.** Collect and map data in the field with your phone.
+
+*The chapters for this unit are being written now and will appear here as they are added.*

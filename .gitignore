@@ -20,7 +20,7 @@ desktop.ini
 
 **/*_files/
 
-# Wrangler (geog491.org deploy)
+# Wrangler (geog115.org deploy)
 .wrangler/
 node_modules/
 

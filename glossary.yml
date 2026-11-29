@@ -39,7 +39,8 @@ exclude: ["GIS Day", "GIS Certification Institute", "GRASS GIS", "Quantum GIS", 
 #     definition: A grid of cells, each holding a value, used to represent continuous surfaces such as elevation.
 terms:
 
-  # --- Chapter 1: Foundations of Geographic Information Science -------------
+  # General terms used throughout the book. Add each chapter's terms below
+  # them as the chapters are written.
 
   - term: geographic information system (GIS)
     aliases: [GIS, GISystem, GISystems, geographic information system, geographic information systems]
@@ -49,96 +50,24 @@ terms:
       information" (Bolstad). Its five components are data, hardware,
       software, people, and procedures.
 
-  - term: geographic information science (GIScience)
-    aliases: [GIScience, GISci, geographic information science, geographical information science]
-    definition: >-
-      The science behind GIS: how geographic information is collected,
-      represented, analyzed, and communicated, and how true the results are.
-      Named by Michael Goodchild in 1992.
-
-  - term: Tobler's First Law of Geography
-    aliases: [Tobler's First Law, First Law of Geography, First Law]
-    definition: >-
-      "Everything is related to everything else, but near things are more
-      related than distant things" (Tobler, 1970).
-
-  - term: spatial dependence
-    definition: >-
-      The tendency for values at nearby locations to be similar; the property
-      that Tobler's First Law describes.
-
-  - term: spatial autocorrelation
-    aliases: [autocorrelation, autocorrelated]
-    definition: >-
-      The correlation of a variable with itself across space. Positive when
-      similar values cluster, negative when unlike values sit side by side,
-      and zero when values are arranged at random.
-
-  - term: distance decay
-    definition: >-
-      The pattern in which places become less similar, or interact less, the
-      farther apart they are.
-
-  - term: spatial heterogeneity
-    definition: >-
-      Variation from place to place: a relationship or average that holds in
-      one area may be different, or reversed, in another.
-
-  - term: independence
-    aliases: [independent]
-    chapters: [giscience-foundations]
-    definition: >-
-      The assumption of many statistical tests that knowing one observation
-      tells you nothing about another. Spatial dependence breaks it.
-
-  - term: field
-    aliases: [fields]
-    chapters: [giscience-foundations]
-    definition: >-
-      A view of the world as a variable with a value at every location, such
-      as elevation or temperature, with no edges or individual things.
-
-  - term: discrete object
-    aliases: [discrete objects]
-    definition: >-
-      A view of the world as empty space filled with distinct things that
-      have identities and edges, such as buildings, wells, or lakes.
-
   - term: raster
     aliases: [rasters, raster data]
     definition: >-
       A data model that stores the world as a grid of cells, each holding a
-      value. Usually used for fields.
+      value. Used for continuous surfaces such as elevation, and for aerial
+      and satellite images.
 
   - term: vector
     aliases: [vectors, vector data]
     definition: >-
       A data model that stores the world as points, lines, and polygons.
-      Usually used for discrete objects.
-
-  - term: triangulated irregular network (TIN)
-    aliases: [TIN, TINs, triangulated irregular network]
-    definition: >-
-      A surface model made of triangles joining irregularly spaced sample
-      points; a vector way of storing a field such as elevation.
-
-  - term: ontology
-    definition: >-
-      The study of what kinds of things exist in the geographic world and how
-      they are categorized, such as whether a forest is an object or a field.
+      Used for things with clear edges, such as wells, roads, and counties.
 
   - term: cartographic scale
     aliases: [map scale]
     definition: >-
       The ratio of a distance on a map to the same distance on the ground. A
       large-scale map (such as 1:24,000) shows a small area in detail.
-
-  - term: geographic scale
-    aliases: [scale of analysis]
-    definition: >-
-      The size of the area or process being studied. A "large-scale" study in
-      this sense covers a large area, the opposite of the cartographer's
-      meaning.
 
   - term: representative fraction
     aliases: [representative fractions]
@@ -151,31 +80,10 @@ terms:
       The size of the smallest feature a data set can show. For a raster, the
       cell size.
 
-  - term: level of detail
-    definition: >-
-      How much of the world's complexity a representation keeps.
-
-  - term: coastline paradox
-    definition: >-
-      The finding that the measured length of a coastline grows as the ruler
-      used to measure it gets shorter (Mandelbrot, 1967).
-
-  - term: modifiable areal unit problem (MAUP)
-    aliases: [MAUP, modifiable areal unit problem]
-    definition: >-
-      The finding that results can change when the same data are grouped
-      into different zones, such as tracts instead of counties (Openshaw, 1984).
-
   - term: uncertainty
     definition: >-
-      The gap between a data set and the world it represents. It enters
-      through conception, measurement, representation, and analysis, and is
-      part of all geographic data.
-
-  - term: vagueness
-    definition: >-
-      Uncertainty that comes from a thing having no sharp definition, such
-      as where a forest ends or a neighborhood begins.
+      The gap between a data set and the world it represents. It is part of
+      all geographic data.
 
   - term: accuracy
     definition: >-
@@ -185,11 +93,6 @@ terms:
     definition: >-
       How finely a measurement is reported, or how consistent repeated
       measurements are. Precise values are not necessarily accurate.
-
-  - term: false precision
-    definition: >-
-      Reporting more digits than the data can support, which makes a result
-      look more certain than it is.
 
   - term: metadata
     definition: >-

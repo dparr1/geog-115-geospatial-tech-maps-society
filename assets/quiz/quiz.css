@@ -1,6 +1,6 @@
-/* GEOG 491 chapter quizzes (assets/quiz/quiz.js). */
+/* GEOG 115 chapter quizzes (assets/quiz/quiz.js). */
 .sds-quiz {
-  --q-accent: #4E3C98;
+  --q-accent: #13294B;
   --q-accent-dark: #3A2D73;
   /* Text and button colors are dark enough for 4.5:1 contrast (WCAG 1.4.3);
      the bright greens and reds are kept for borders and shadows. */

@@ -1,5 +1,7 @@
 # Accessibility audit: Principles of GIS (geog491.org)
 
+> This audit was done on the GEOG 491 site that this repo was copied from. The structure, styles, sign-in, quizzes and other features are the same here, so its findings still apply; file names that mention the GEOG 491 sample chapter no longer exist here.
+
 **Date:** 2026-11-29
 **Standard:** WCAG 2.2, Level AA
 **Commit audited:** `c1cb198` (main)

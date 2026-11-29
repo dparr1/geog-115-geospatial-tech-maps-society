@@ -1,9 +1,9 @@
 # Full site (default profile): course pages, top menu, and the textbook.
-# Used for geog491.org (`--profile geog491` turns this on too).
+# Used for geog115.org (`--profile geog115` turns this on too).
 book:
   # Top menu on every page. Welcome, Syllabus, About, Student services
   # (sidebar only), and Privacy policy (sidebar and
-  # footer only) are public on geog491.org; every other page asks students to
+  # footer only) are public on geog115.org; every other page asks students to
   # sign in (see PUBLIC_PAGES in assets/auth-gate.html).
   navbar:
     left:
@@ -28,20 +28,21 @@ book:
         - privacy.qmd
         - student-services.qmd
     - preface.qmd
-    - part: units/unit-1.qmd
-      chapters:
-        - chapters/giscience-foundations.qmd
-        - chapters/giscience-foundations-quiz.qmd
-    # Units and chapters go here, each chapter followed by its (unnumbered)
-    # chapter quiz page, and each unit ending with its unit quiz. Add the
-    # same unit and chapter (without the quiz pages) to _quarto-textbook.yml.
-    # Templates for each page are in _templates/. For example:
+    # Each unit is a part with its chapters, each chapter followed by its
+    # (unnumbered) chapter quiz page, and each unit ending with its unit quiz.
+    # Until a unit has chapters, its unit page is listed on its own. Add the
+    # same units and chapters (without the quiz pages) to
+    # _quarto-textbook.yml. Templates for each page are in _templates/. For
+    # example, once Unit 1 has its first chapter:
     #
     # - part: units/unit-1.qmd
     #   chapters:
-    #     - chapters/giscience-foundations.qmd
-    #     - chapters/giscience-foundations-quiz.qmd
+    #     - chapters/location.qmd
+    #     - chapters/location-quiz.qmd
     #     - units/unit-1-quiz.qmd
+    - units/unit-1.qmd
+    - units/unit-2.qmd
+    - units/unit-3.qmd
   appendices:
     - glossary.qmd
     - references.qmd

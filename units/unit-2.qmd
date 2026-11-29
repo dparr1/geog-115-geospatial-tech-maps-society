@@ -1,0 +1,12 @@
+# Unit 2: Mapping {.unnumbered}
+
+Every map is a set of choices about what to show and how to show it. This unit looks at the many kinds of maps and what each is for, how classifying data changes the story a map tells, and how maps have been used through history to inform, persuade, and mislead. In the unit project you'll make a political ad for a map and see the power of map making firsthand.
+
+## Modules
+
+- **Module 4: Map Types and Functions.** Reference maps, thematic maps, and the jobs each one does.
+- **Module 5: Classification.** How grouping data into classes shapes what a map says.
+- **Module 6: History of Maps and Propaganda.** Maps from the ancient world to today, and how maps have been used to make claims about places and people.
+- **Project 2: Make a political ad for a map.** Use a map to persuade, and think critically about how it works.
+
+*The chapters for this unit are being written now and will appear here as they are added.*

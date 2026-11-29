@@ -1,12 +1,12 @@
 # Course resources {.unnumbered}
 
 <!--
-  Placeholder until the GEOG 115 Course Resources doc is ready. Fill in the
-  staff table, class meetings, modules, schedule, and deadlines the same way
-  as the GEOG 370 site's materials.qmd.
+  Fill in office hours, class meetings, the schedule, and deadlines once the
+  semester's dates are set. The units and modules come from the GEOG 115
+  syllabus.
 -->
 
-Assignments, slides, readings, and quizzes are on **Canvas**. This page collects the course staff, the class schedule, and assignment deadlines in one place. Dates are subject to change; changes are announced in class and on Canvas.
+Assignments, readings, and quizzes are on **Canvas**, and announcements, questions, and office hours are on **Microsoft Teams**. This page collects the course staff, the units and modules, the class schedule, and assignment deadlines in one place. Dates are subject to change; changes are announced on Canvas and Teams.
 
 ## Course staff and office hours
 
@@ -15,7 +15,7 @@ Assignments, slides, readings, and quizzes are on **Canvas**. This page collects
 ::: {.content-visible when-profile="geog115"}
 | Who | Email | Office hours | Where |
 |:--|:--|:--|:--|
-| **Dr. David Parr**, instructor | <daveparr@unc.edu> | To be announced | 317B Carolina Hall |
+| **Dr. David Parr**, instructor | <daveparr@unc.edu> | Announced on Teams | Zoom: <https://unc.zoom.us/my/daveparr> |
 :::
 
 ::: {.content-hidden when-profile="geog115"}
@@ -31,11 +31,24 @@ To be announced.
 ## Modules and the textbook
 
 <!-- Add links to textbook chapters in the last column as chapters are
-     written, e.g. [Chapter 1](chapters/giscience-foundations.qmd). -->
+     written, e.g. [Chapter 1](chapters/location.qmd). -->
+
+Each module has a reading, an assignment, and a quiz. Each unit ends with a project.
 
 | Unit | Module or project | In the textbook |
 |:--|:--|:--|
-| 1. Foundations | Module 1: Geographic information science | [Chapter 1: Foundations of Geographic Information Science](chapters/giscience-foundations.qmd) |
+| [1. Geographic Information](units/unit-1.qmd) | Module 1: Location | Coming soon |
+| | Module 2: Aerial Imagery | Coming soon |
+| | Module 3: Data from Space | Coming soon |
+| | Project 1: ArcGIS Field Maps | |
+| [2. Mapping](units/unit-2.qmd) | Module 4: Map Types and Functions | Coming soon |
+| | Module 5: Classification | Coming soon |
+| | Module 6: History of Maps and Propaganda | Coming soon |
+| | Project 2: Make a political ad for a map | |
+| [3. Geospatial Technology](units/unit-3.qmd) | Module 7: OpenStreetMap | Coming soon |
+| | Module 8: ArcGIS Online Mapping | Coming soon |
+| | Module 9: ArcGIS Online Analysis | Coming soon |
+| | Project 3: Story Map | |
 
 ## Class schedule
 
@@ -43,4 +56,12 @@ To be announced.
 
 ## Assignment and project deadlines
 
-All assignments and projects are submitted on Canvas. Deadlines will be listed here once the schedule is set.
+All assignments and projects are submitted on Canvas. Each unit's assignments and project share three dates (see [Deadlines](syllabus.qmd#deadlines) in the syllabus for what each one means). They will be filled in once the schedule is set.
+
+| Work | Due (Tuesday) | Late due (Friday) | Resubmit by (Tuesday) |
+|:--|:-:|:-:|:-:|
+| Assignments 1, 2, 3 and Project 1 | TBA | TBA | TBA |
+| Assignments 4, 5, 6 and Project 2 | TBA | TBA | TBA |
+| Assignments 7, 8, 9 and Project 3 | TBA | TBA | TBA |
+
+Quizzes close on the last day of classes. The final exam is on the university's exam date for this course.

@@ -4,18 +4,18 @@
 // Layered after sandstone (see the theme list in _quarto.yml), so these
 // replace Sandstone's own blues and grays.
 //
-// GEOG 491 uses a Mountain Dusk palette, so it looks different from the
-// GEOG 215 book (Bolin Creek and Carolina Blue) and the GEOG 370 book
-// (Piedmont Pine): Mountain Dusk for the top menu, headings and buttons, a
+// GEOG 115 uses a UNC Navy palette, so it looks different from the
+// GEOG 215 book (Bolin Creek and Carolina Blue), the GEOG 370 book
+// (Piedmont Pine) and the GEOG 491 book (Mountain Dusk): Navy (the cover's
+// title and border color) for the top menu, headings and buttons, a
 // Ginkgo line under the top menu (the gold of the cover dragon's wings),
 // Carolina Blue rules under section headings (the cover's blue), and
 // Franklin Fog for the sidebar.
 //
 // Contrast notes (WCAG 2.2 AA, which UNC follows for digital materials):
-// - White on Mountain Dusk is 8.7:1 (top menu, buttons).
-// - Coastal Sand on Mountain Dusk is 7.5:1 (current page and hover in the
-//   top menu).
-// - Mountain Dusk text on white is 8.7:1, and 7.4:1 on Franklin Fog.
+// - White on Navy is 14.5:1 (top menu, buttons).
+// - Coastal Sand on Navy is 12.6:1 (current page and hover in the top menu).
+// - Navy text on white is 14.5:1, and 12.4:1 on Franklin Fog.
 // - Links use UNC's Hyperlink Blue (#007FAE, 4.5:1 on white), which UNC says
 //   to use on white only, so sidebar links use the body text color instead.
 // - Carolina Blue and Ginkgo are only used for lines and highlights, never text.
@@ -32,12 +32,12 @@ $unc-ginkgo: #FFD340;
 $unc-coastal-sand: #FFEEC2;
 $unc-piedmont-pine: #13294B;
 $unc-dogwood: #4B9CD3;
-$unc-dusk-tint: #E3DEF2;      // light Mountain Dusk, for highlights
+$unc-navy-tint: #DCE4F0;      // light Navy, for highlights
 $unc-beautyberry: #9F237E;
 $unc-mountain-dusk: #4E3C98;
 
 // Bootstrap theme colors.
-$primary: $unc-mountain-dusk;
+$primary: $unc-navy;
 $secondary: $unc-old-well-basin;
 $info: $unc-carolina-blue;
 $success: $unc-piedmont-pine;
@@ -46,24 +46,24 @@ $danger: $unc-clay;
 $light: $unc-franklin-fog;
 $dark: $unc-navy;
 
-// Text. Body text stays near-black for readability; headings are Mountain Dusk.
+// Text. Body text stays near-black for readability; headings are Navy.
 $body-color: #212529;
-$headings-color: $unc-mountain-dusk;
+$headings-color: $unc-navy;
 $link-color: $unc-hyperlink-blue;
-$link-hover-color: $unc-mountain-dusk;
+$link-hover-color: $unc-navy;
 // Inline code (Bootstrap's default is pink); 7.4:1 on white.
 $code-color: $unc-beautyberry;
 
-// Top menu: Mountain Dusk with white text; the current page and hover use
+// Top menu: Navy with white text; the current page and hover use
 // Coastal Sand.
-$navbar-bg: $unc-mountain-dusk;
+$navbar-bg: $unc-navy;
 $navbar-fg: #ffffff;
 $navbar-hl: $unc-coastal-sand;
 
-// Left sidebar: Franklin Fog; the current page is Mountain Dusk.
+// Left sidebar: Franklin Fog; the current page is Navy.
 $sidebar-bg: $unc-franklin-fog;
 $sidebar-fg: #212529;
-$sidebar-hl: $unc-mountain-dusk;
+$sidebar-hl: $unc-navy;
 
 // Callout bars and icons.
 $callout-color-note: $unc-carolina-blue;
@@ -74,7 +74,7 @@ $callout-color-warning: $unc-clay;
 
 /*-- scss:rules --*/
 
-// A Ginkgo line under the Mountain Dusk top menu.
+// A Ginkgo line under the Navy top menu.
 .navbar {
   border-bottom: 4px solid $unc-ginkgo;
 }
@@ -85,27 +85,27 @@ $callout-color-warning: $unc-clay;
   border-bottom-color: $unc-carolina-blue;
 }
 
-// Left Mountain Dusk bar on block quotes.
+// Left Navy bar on block quotes.
 .blockquote,
 blockquote {
-  border-left-color: $unc-mountain-dusk;
+  border-left-color: $unc-navy;
 }
 
-// Current sidebar page: bold, with a Mountain Dusk marker.
+// Current sidebar page: bold, with a Navy marker.
 .sidebar-item .sidebar-link.active {
   font-weight: 700;
-  box-shadow: inset 3px 0 0 $unc-mountain-dusk;
+  box-shadow: inset 3px 0 0 $unc-navy;
   padding-left: 0.4rem;
 }
 
 // Title-block breadcrumbs sit on a light panel: keep them readable.
 .quarto-title-breadcrumbs .breadcrumb-item a {
-  color: $unc-mountain-dusk;
+  color: $unc-navy;
 }
 
 ::selection {
-  background: $unc-dusk-tint;
-  color: $unc-mountain-dusk;
+  background: $unc-navy-tint;
+  color: $unc-navy;
 }
 
 // "Did you know..?" boxes for interesting facts. In a chapter:
@@ -125,7 +125,7 @@ blockquote {
 .callout.did-you-know .callout-title-container,
 .callout.did-you-know .callout-header,
 .callout.did-you-know > .callout-body > strong:first-child {
-  color: $unc-mountain-dusk;
+  color: $unc-navy;
   font-weight: 700;
 }
 .callout.did-you-know .callout-title-container::before {
