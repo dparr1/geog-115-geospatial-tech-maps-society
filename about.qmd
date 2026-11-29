@@ -1,4 +1,4 @@
-# About the author {.unnumbered}
+# About {.unnumbered}
 
 ![](images/dave-parr.jpg){fig-alt="Dave Parr" width="200" style="float: right; margin: 0 0 1rem 1.5rem; border-radius: 50%;"}
 
