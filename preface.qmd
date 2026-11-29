@@ -4,6 +4,12 @@
 \pagenumbering{arabic}
 ```
 
+<!-- The cover, floated beside the opening paragraphs. HTML only: the PDF
+     already opens with the full-page cover (assets/pdf-cover.tex). -->
+::: {.content-visible when-format="html"}
+![](images/cover-web.jpg){.welcome-cover fig-alt="Cover of the textbook Geospatial Technologies, Maps and Society, built for GEOG 115, by David Parr. A cheerful green dragon with a tool belt walks along a forest trail holding a GPS unit, with a satellite overhead, survey flags, a backpack, and map and GIS graphics floating among the trees."}
+:::
+
 This book is an open educational resource textbook designed for my course, GEOG 115, Geospatial Technologies, Maps, and Society, built from the course lectures.
 
 ::: {.content-visible when-format="html"}
