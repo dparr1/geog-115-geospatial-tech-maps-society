@@ -168,15 +168,15 @@ Readers get:
   geog215.org/admin/; pick GEOG 115 in its Course picker. It is copied only into the geog115.org
   build, never the public copy.
 - **Home-screen app.** geog115.org can be added to a phone's home screen, where it opens full screen
-  with its own icon (the cover's dragon with a UNC Navy "115" band). `pwa/` holds the manifest, icons,
+  with its own icon (the cover's dragon with a UNC Ginkgo "115" band). `pwa/` holds the manifest, icons,
   iPhone/iPad loading screens (made from `images/cover.jpg`), an offline page, and a service worker
   that saves pages a student has opened so they load offline. Supabase requests and `/admin/` are
   never cached. `assets/pwa-head.html` links them in (geog115 profile only), and the Cloudflare build
   copies them to the site root. After changing the cover, rerun `python3 scripts/make-splash.py` and
   `python3 scripts/make-icons.py path/to/AtkinsonHyperlegibleNext-ExtraBold.ttf`.
-- **Colors.** UNC Navy (the cover's title color), with Ginkgo and Carolina Blue accents
-  (`assets/unc-colors.scss`), so the site looks different from GEOG 215 (Bolin Creek), GEOG 370
-  (Piedmont Pine) and GEOG 491 (Mountain Dusk).
+- **Colors.** A UNC Ginkgo top menu with Navy text, Navy headings and buttons, and Carolina Blue
+  accents (`assets/unc-colors.scss`), so the site looks different from GEOG 215 (Bolin Creek),
+  GEOG 370 (Piedmont Pine) and GEOG 491 (Mountain Dusk).
 
 ## Repository layout
 
