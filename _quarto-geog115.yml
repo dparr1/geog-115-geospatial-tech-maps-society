@@ -4,7 +4,8 @@
 format:
   html:
     include-in-header:
-      # Google tag (Google Tag Manager, GTM-K7TBZ8QL) for site analytics.
+      # Google tags for site analytics: Google Analytics (G-RT40TY3MVF) and
+      # Google Tag Manager (GTM-K7TBZ8QL).
       - assets/google-tag.html
       - assets/auth-gate.html
       # Home-screen app: manifest, icons, iPhone tags, offline service worker.
