@@ -34,6 +34,12 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: quarto-dev/quarto-actions/setup@v2
+        # Installing TinyTeX asks the GitHub API for its latest release. Without
+        # a token those calls share the runner's anonymous rate limit and can
+        # fail with "403 - Forbidden", so pass the workflow's own token.
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         with:
           version: ${{ env.QUARTO_VERSION }}
           tinytex: true
